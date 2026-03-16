@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mihrap ❤️ Zeynep</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff6a88,#ff99ac);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff6a88;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+
+.container{
+padding:20px;
+max-width:500px;
+margin:auto;
+}
+
+.box{
+background:rgba(255,255,255,0.15);
+padding:20px;
+border-radius:20px;
+margin-top:20px;
+}
+
+img{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+button{
+background:white;
+color:#ff4f81;
+border:none;
+padding:12px 22px;
+border-radius:30px;
+font-size:16px;
+margin-top:15px;
+cursor:pointer;
+}
+
+.secret{
+display:none;
+margin-top:10px;
+font-weight:bold;
+}
+
+textarea{
+width:90%;
+height:80px;
+border-radius:10px;
+border:none;
+padding:10px;
+}
+
+.heart{
+position:fixed;
+color:white;
+font-size:20px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+.bigHeart{
+position:fixed;
+font-size:60px;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(0)}
+100%{transform:scale(3);opacity:0}
+}
+
+</style>
+
+<script>
+
+function startSite(){
+document.getElementById("intro").style.display="none";
+document.getElementById("music").play();
+}
+
+function showSecret(){
+document.getElementById("secret").style.display="block";
+}
+
+function forgive(){
+for(let i=0;i<20;i++){
+const h=document.createElement("div");
+h.classList.add("bigHeart");
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.top=Math.random()*100+"vh";
+document.body.appendChild(h);
+setTimeout(()=>{h.remove()},1000);
+}
+alert("Zeynep... Seni gerçekten önemsiyorum ❤️ - Mihrap");
+}
+
+function createHearts(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove()},6000);
+}
+
+setInterval(createHearts,400);
+
+function updateTimer(){
+const start=new Date("2025-12-11");
+const now=new Date();
+const diff=now-start;
+
+const days=Math.floor(diff/(1000*60*60*24));
+document.getElementById("days").innerText=days;
+}
+
+setInterval(updateTimer,1000);
+
+function sendMessage(){
+const msg=document.getElementById("msg").value;
+if(msg){
+alert("Mesaj gönderildi ❤️");
+}
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div id="intro">
+<h1>Zeynep için bir mesajın var...</h1>
+<button onclick="startSite()">Aç</button>
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Mihrap ❤️ Zeynep</h1>
+
+<div class="box">
+<p>
+Zeynebim... Seni gerçekten önemsiyorum.
+</p>
+
+<button onclick="showSecret()">Sana Özel Mesaj</button>
+
+<p id="secret" class="secret">
+Seni kaybetmek istemiyorum.Lütfen beni affet❤️
+</p>
+
+</div>
+
+<div class="box">
+<h2>Birlikte Geçen Günler</h2>
+<p><span id="days">125</span> gündür hayatımdasın</p>
+</div>
+
+<div class="box">
+<h2>Anılarımız</h2>
+
+<img src="foto1.jpg">
+<p>Birlikte en mutlu olduğumuz anlardan biri</p>
+
+<img src="foto2.jpg">
+<p>Gülüşünün dünyayı güzelleştirdiği an</p>
+
+</div>
+
+<button onclick="forgive()">Beni Affet Zeynep ❤️</button>
+
+<div class="box">
+<h2>Zeynep Sana Mesaj Bırakabilir</h2>
+
+<textarea id="msg" placeholder="Mesajını yaz..."></textarea>
+<br>
+<button onclick="sendMessage()">Gönder</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
